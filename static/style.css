@@ -61,3 +61,20 @@ html[lang=ko] .page-heading h1{font-size:26px;font-weight:600;letter-spacing:0}
 .chart svg text,.feature-chart svg text{font-family:var(--font-mono);font-size:var(--chart-label-size,12px);font-weight:400;letter-spacing:0;font-variant-ligatures:none}
 #gpu-linked{font-family:var(--font-ui);font-weight:500}
 .fixture-watermark{font-family:var(--font-ui);font-size:12px;line-height:18px}
+
+/* MediFlow uses the same Workbench surfaces and theme/font tokens. */
+.mf-campaigns{display:flex;flex-wrap:wrap;gap:16px;width:100%}.mf-campaigns>div{display:grid;gap:5px;min-width:230px;padding:10px}.mf-facts{display:grid;grid-template-columns:minmax(105px,1fr) minmax(0,1.5fr);gap:8px 14px;margin:12px 0;font-size:var(--text-sm,13px)}.mf-facts dt{color:var(--muted)}.mf-facts dd{margin:0;overflow-wrap:anywhere;white-space:normal}.mf-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.mf-chart{min-height:170px;height:auto}.mf-chart svg{width:100%;height:auto}.mf-chart svg text{fill:var(--faint);font-size:var(--chart-label-size,12px)}.mf-evaluation{padding:16px 0;border-bottom:1px solid var(--border)}.mf-evaluation h4{margin:8px 0}.mf-evaluation table{width:100%;margin:10px 0}.mf-evaluation th,.mf-evaluation td{text-align:left;padding:8px;overflow-wrap:anywhere}#runs-body td>small{display:block;color:var(--muted);margin-top:5px}body[data-backend=mediflow] #run-inspector>.field-note{display:none}body[data-backend=mediflow] #run-controls{flex-wrap:wrap}body[data-backend=mediflow] #run-controls .field-note{width:100%;max-width:410px}body[data-backend=mediflow] #inspector-config{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,1.2fr);gap:8px 10px}body[data-backend=mediflow] #inspector-config dd{overflow-wrap:anywhere}body[data-backend=mediflow] #run-inspector .mf-facts{grid-template-columns:minmax(90px,1fr) minmax(0,1.2fr)}
+@media(max-width:760px){.mf-resource-grid{grid-template-columns:1fr}.mf-facts{grid-template-columns:minmax(90px,1fr) minmax(0,1.4fr)}}
+
+body[data-backend=mediflow][data-view=overview] .workspace-alerts:not([hidden]){display:flex;flex-shrink:0;max-height:150px;overflow:auto;background:var(--surface2);color:var(--text);border-color:var(--border)}
+body[data-backend=mediflow] .experiments td:nth-child(4){display:block;grid-column:1/-1;color:var(--muted)}
+body[data-backend=mediflow] .experiments td:nth-child(4)::before{content:"Loss: "}
+body[data-backend=mediflow] .experiments td:last-child{display:none}
+
+/* Compact campaign navigation keeps the selected run in the Workbench. */
+body[data-backend=mediflow][data-view=overview] .workspace-alerts:not([hidden]){flex-direction:column;align-items:stretch;max-height:190px;overflow:hidden}
+.mf-campaign-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.mf-campaign-toolbar label{display:flex;align-items:center;gap:8px;min-width:0}.mf-campaign-toolbar select{max-width:320px;min-width:0;padding:5px}.mf-campaign-toolbar small{font-size:12px}.mf-campaigns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding-bottom:5px}.mf-campaigns>div{min-width:0;padding:7px;border:1px solid var(--border);border-radius:4px;gap:3px}.mf-campaigns strong{overflow-wrap:anywhere;font-weight:600}.mf-campaigns small{font-size:12px}
+@media(max-width:760px){.mf-campaign-toolbar{align-items:flex-start;flex-direction:column;gap:4px}.mf-campaign-toolbar select{max-width:240px}}
+
+html[lang=ko] body[data-backend=mediflow] .experiments td:nth-child(4)::before{content:"손실: "}
+body[data-backend=mediflow] #run-observed{display:block;font-size:11px;overflow-wrap:anywhere;margin-top:4px}
